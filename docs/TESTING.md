@@ -78,7 +78,9 @@ Users: **rahul** (RCB + GT, Everything), **priya** (RCB, Captain only), **admin 
 | No horizontal overflow at 1440, 1280 and 390 px; no console errors | ✅ |
 
 ## Notes
-- The suites were run on Windows 11, Node 22.16, against MongoDB 7.0 (single-node replica set).
-  The same commands run against Atlas once `MONGODB_URI` points at it.
+- Results above were produced on Windows 11 with Node 22.16, twice: against **MongoDB Atlas**
+  (the submission database) and against a local MongoDB 7.0 single-node replica set. Both runs pass everything.
+- Push latency (admin PATCH → notification in the browser socket): about 350 ms against Atlas over
+  the internet, about 80 ms against a local database.
 - `verify` restores RCB at the end with one write. Real users who follow RCB receive one
   notification for that restore, so run `npm run reset` before a demo.

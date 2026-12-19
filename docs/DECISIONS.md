@@ -8,7 +8,7 @@ also notified, there would be two code paths, and double notifications for API e
 mongosh and API edits behave identically, and a multi-field `$set` is naturally one event, which
 gives one grouped notification.
 **Trade-off:** it needs a replica set (Atlas always is), and there's a delay of a few milliseconds
-between the write and the push (about 80 ms measured locally).
+between the write and the push (about 80 ms locally, about 350 ms to Atlas over the internet).
 
 ### 2. Save first, then push
 **Chosen:** write the notification to MongoDB, then send it over the socket.
