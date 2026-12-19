@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ink: #1f2329;
+  --color-muted: #8b9099;
+  --color-line: #e6e8eb;
+  --color-canvas: #f3f4f6;
+  --color-night: #2b2f37;
+  --color-night-2: #3a3f4a;
+  --color-brand: #2f7de1;
+  --color-brand-soft: #e8f1fd;
+  --color-win: #2f8f5b;
+  --color-live: #e5484d;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brief highlight when a team value changes in real time. */
+@keyframes value-flash {
+  0% { background-color: #ffe9a8; }
+  100% { background-color: transparent; }
+}
+.flash-value {
+  animation: value-flash 2.4s ease-out;
+  border-radius: 4px;
+}
+
+@keyframes card-flash {
+  0% { box-shadow: 0 0 0 3px rgb(47 125 225 / 0.45); }
+  100% { box-shadow: 0 0 0 3px rgb(47 125 225 / 0); }
+}
+.flash-card {
+  animation: card-flash 2.4s ease-out;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-in {
+  animation: slide-in 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash-value, .flash-card, .slide-in { animation: none; }
+}
